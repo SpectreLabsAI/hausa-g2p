@@ -1,5 +1,10 @@
-# Hausa G2P — Linguist Review Packet
-**For:** Kano Hausa-speaking linguist review · **Sprint:** Turaco Day 3+ · **Status:** ✅ **SIGNED OFF** — Abdool (Kano native speaker), 31 Aug 2026. All six questions closed.
+# Hausa G2P — Native-Speaker Review Packet
+**For:** Kano Hausa-speaking linguist review · **Sprint:** Turaco Day 3+ · **Status:** ✅ **SIGNED OFF** — Abdulmalik Yusuf Shehu (@ysjnr), the library's author and a Kano native speaker, 31 Aug 2026. All six questions closed.
+
+> **Who reviewed (clarified 5 Dec 2026):** this packet was written as a brief
+> for an outside linguist, but the review was carried out by the library's
+> author, a Kano native speaker, not by an independent linguist. It is one
+> speaker's review. A wider check by other Kano speakers is still to come.
 
 Shukran — this review gates every Hausa TTS model we train. An error here
 propagates silently into all of them. The questions are numbered; please
@@ -77,4 +82,4 @@ sentence number, the word, what you hear vs what the IPA would produce.
 - [x] Q6 other corrections: none
 - [x] **Overall: APPROVED**
 
-Name: Abdool (Kano native speaker)  Date: 31 Aug 2026
+Name: Abdulmalik Yusuf Shehu (@ysjnr), library author, Kano native speaker  Date: 31 Aug 2026

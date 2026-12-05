@@ -21,7 +21,7 @@ there ch->c is always correct because such text has no English names.
 
 NOTE: this module does NOT handle vowel length, tone, or the broader
 legacy-orthography conversions (sey->sai, jaiki->aiki) — those are a
-separate prep workstream pending the linguist sign-off.
+separate prep workstream pending native-speaker sign-off.
 """
 
 import re

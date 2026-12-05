@@ -4,13 +4,16 @@
 
 **Rule-based Hausa Boko → segmental IPA. No ML, no dependencies — a pure Python rule table and a keep-list text normaliser.**
 
-> ## ✅ Reviewed and approved by a Kano native speaker — 31 August 2026
+> ## ✅ Reviewed against recorded Kano speech by the author — 31 August 2026
 >
-> Every rule in the table below was checked against recorded Kano Hausa by a
-> native-speaking reviewer, and the six open linguistic questions (f/p pair,
-> ts, gy/ky/ƙy, r, glottal identity, residuals) were all closed. This is not
-> a weekend script: the review protocol, the questions asked, and the
-> sign-off are in [`LINGUIST_REVIEW.md`](LINGUIST_REVIEW.md).
+> Every rule in the table below was checked against recorded Kano Hausa by
+> the library's author, Abdulmalik Yusuf Shehu ([@ysjnr](https://github.com/ysjnr)),
+> a Kano native speaker, and the six open linguistic questions (f/p pair,
+> ts, gy/ky/ƙy, r, glottal identity, residuals) were all closed. It is one
+> speaker's review, not an independent panel's; a wider check by other Kano
+> speakers comes before any trained voice depends on these rules. The review
+> protocol, the questions asked, and the sign-off are in
+> [`LINGUIST_REVIEW.md`](LINGUIST_REVIEW.md).
 
 ## Scope boundary — read this first
 
@@ -113,7 +116,8 @@ tokens while protecting English proper nouns (*Okocha*, *Chelsea*,
 The rule table is data, not code — corrections from native speakers are the
 most valuable contributions. Open an issue with the word, the pronunciation
 you hear, and (if possible) a recording. Changes to the table require
-native-speaker review; that bar is what makes this artifact trustworthy.
+native-speaker review, recorded in [`LINGUIST_REVIEW.md`](LINGUIST_REVIEW.md)
+with who reviewed and when.
 
 One practice note that generalises beyond this project: **read the artifact,
 not the description of it.** Every substantive error caught while building

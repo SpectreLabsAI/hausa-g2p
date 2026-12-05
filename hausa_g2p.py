@@ -1,6 +1,6 @@
 """
-hausa_g2p.py — Rule table APPROVED. Kano native-speaker review (Abdool,
-31 Aug 2026) closed all six questions. Boko still marks neither vowel
+hausa_g2p.py — Rule table APPROVED. Kano native-speaker review by the
+author (Abdulmalik Yusuf Shehu, 31 Aug 2026) closed all six questions. Boko still marks neither vowel
 length nor tone; segmental IPA only remains the contract.
 
 Hausa Boko orthography -> segmental IPA.
@@ -57,7 +57,7 @@ def normalise(text: str) -> str:
     return t.strip()
 
 # --------------------------------------------------------------------------
-# Rule table — REQUIRES LINGUIST REVIEW
+# Rule table — changes require native-speaker review (see LINGUIST_REVIEW.md)
 # --------------------------------------------------------------------------
 
 _RULES_RAW = [
