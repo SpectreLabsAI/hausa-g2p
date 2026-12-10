@@ -1,6 +1,6 @@
 """
 hausa_g2p.py — Rule table APPROVED. Kano native-speaker review by the
-author (Abdulmalik Yusuf Shehu, 31 Aug 2026) closed all six questions. Boko still marks neither vowel
+author (Abdulmalik Yusuf, 31 Aug 2026) closed all six questions. Boko still marks neither vowel
 length nor tone; segmental IPA only remains the contract.
 
 Hausa Boko orthography -> segmental IPA.
@@ -12,14 +12,16 @@ Companion keep-list normaliser resolves the open Day 1 apostrophe item.
 This exact library must be used identically in training prep, inference and
 evaluation — divergence between the three is the bug you will not find later.
 
-Open Kano decisions (blocking sign-off, not blocking code):
-  - f -> [ɸ] or [f]
-  - ts -> [tsʼ] or [sʼ]
-  - gy/ky -> palatal stops /ɟ c/ or palatalised velars /ɡʲ kʲ/
-  - r -> tap or trill for v1
+Kano decisions, closed in review (see LINGUIST_REVIEW.md):
+  - f -> [f]
+  - ts -> [tsʼ]
+  - gy/ky/ƙy -> palatal stops /ɟ c cʼ/
+  - r -> tap [ɾ] everywhere
 
 Licence: Apache 2.0 — SpectreLabsAI/hausa-g2p
 """
+
+__version__ = "0.1.0"
 
 import re
 import unicodedata
@@ -113,8 +115,12 @@ def g2p(text: str, return_unknowns: bool = False):
 # CLI:  python hausa_g2p.py "ƙofar ’yan ƙasa"
 # --------------------------------------------------------------------------
 
-if __name__ == "__main__":
+def main(argv=None):
     import sys
-    for arg in sys.argv[1:]:
+    for arg in (sys.argv[1:] if argv is None else argv):
         ipa, unk = g2p(arg, return_unknowns=True)
         print(f"{arg!r} -> /{ipa}/" + (f"  UNKNOWN={unk}" if unk else ""))
+
+
+if __name__ == "__main__":
+    main()

@@ -7,7 +7,7 @@
 > ## ✅ Reviewed against recorded Kano speech by the author — 31 August 2026
 >
 > Every rule in the table below was checked against recorded Kano Hausa by
-> the library's author, Abdulmalik Yusuf Shehu ([@ysjnr](https://github.com/ysjnr)),
+> the library's author, Abdulmalik Yusuf ([@ysjnr](https://github.com/ysjnr)),
 > a Kano native speaker, and the six open linguistic questions (f/p pair,
 > ts, gy/ky/ƙy, r, glottal identity, residuals) were all closed. It is one
 > speaker's review, not an independent panel's; a wider check by other Kano
@@ -27,7 +27,8 @@ aloud.** A pronunciation lexicon marking length/tone is the obvious v2.
 ## Install & usage
 
 ```bash
-pip install hausa-g2p   # or: copy hausa_g2p.py into your project
+pip install "git+https://github.com/SpectreLabsAI/hausa-g2p@v0.1.0"
+# or: copy hausa_g2p.py into your project (one file, no dependencies)
 ```
 
 ```python
@@ -38,7 +39,7 @@ g2p(text, return_unknowns=True)  # -> (ipa, [unmapped chars])
 normalise(text)                  # keep-list normaliser (apostrophes, quotes, invisibles)
 ```
 
-CLI: `python hausa_g2p.py "ƙofar ’yan ƙasa"`
+CLI: `hausa-g2p "ƙofar ’yan ƙasa"` once installed, or `python hausa_g2p.py "ƙofar ’yan ƙasa"`
 
 ## The rule table
 

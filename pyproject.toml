@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hausa-g2p"
+version = "0.1.0"
+description = "Rule-based Hausa Boko to segmental IPA. No ML, no dependencies."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Abdulmalik Yusuf" }]
+requires-python = ">=3.8"
+dependencies = []
+keywords = ["hausa", "g2p", "ipa", "phonemes", "text-to-speech"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: Apache Software License",
+  "Natural Language :: Hausa",
+  "Topic :: Text Processing :: Linguistic",
+]
+
+[project.urls]
+Source = "https://github.com/SpectreLabsAI/hausa-g2p"
+"Review record" = "https://github.com/SpectreLabsAI/hausa-g2p/blob/main/LINGUIST_REVIEW.md"
+
+[project.scripts]
+hausa-g2p = "hausa_g2p:main"
+
+[tool.setuptools]
+py-modules = ["hausa_g2p"]
