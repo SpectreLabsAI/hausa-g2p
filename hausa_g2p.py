@@ -21,7 +21,7 @@ Kano decisions, closed in review (see LINGUIST_REVIEW.md):
 Licence: Apache 2.0 — SpectreLabsAI/hausa-g2p
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 import re
 import unicodedata
@@ -35,7 +35,13 @@ GLOTTAL = "\u02bc"  # canonical glottal modifier-letter apostrophe
 # glottal sentences 005-008 use ASCII apostrophes; without it 'Yan loses its
 # glottal and becomes /jan/.
 APOS_VARIANTS = "\u2019\u02bc\u2018\u0060\u00b4\u0027"
-_PLACEHOLDER = "\uE000"  # private-use sentinel to protect glottalised 'y
+_PLACEHOLDER = "\uE000"  # private-use sentinel to protect phonemic apostrophes
+_LETTER = r"[^\W\d_\u02bc]"
+_VOWEL = "[aeiouAEIOU]"
+# Word-internal glottal stop: between two letters, at least one a vowel
+# (saʼa, jamaʼa). Consonants on both sides (English don't) stays typographic.
+_MEDIAL_GLOTTAL = re.compile(
+    f"(?<={_VOWEL}){GLOTTAL}(?={_LETTER})|(?<={_LETTER}){GLOTTAL}(?={_VOWEL})")
 
 # NBSP -> space; ZWSP/ZWNJ/ZWJ removed entirely.
 _INVISIBLES = re.compile("[\u200b\u200c\u200d]")
@@ -51,6 +57,8 @@ def normalise(text: str) -> str:
     # protect phonemic glottalised 'y: 'y / 'Y (Nigerian Boko), and 'ƴ ('Y,
     # Niger orthography with explicit apostrophe). Must run BEFORE stripping.
     t = re.sub(GLOTTAL + r"(?=[yYƴƳ])", _PLACEHOLDER, t)
+    # protect the glottal stop written inside a word: sa'a -> /saʔa/
+    t = _MEDIAL_GLOTTAL.sub(_PLACEHOLDER, t)
     t = t.replace(GLOTTAL, "")           # remaining ones are typographic
     t = t.replace(_PLACEHOLDER, GLOTTAL)
     # typographic double quotes carry no phonemic content in Boko

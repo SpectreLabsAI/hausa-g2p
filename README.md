@@ -27,7 +27,7 @@ aloud.** A pronunciation lexicon marking length/tone is the obvious v2.
 ## Install & usage
 
 ```bash
-pip install "git+https://github.com/SpectreLabsAI/hausa-g2p@v0.1.0"
+pip install "git+https://github.com/SpectreLabsAI/hausa-g2p@v0.1.1"
 # or: copy hausa_g2p.py into your project (one file, no dependencies)
 ```
 
@@ -51,13 +51,15 @@ Longest-match-first tokenisation (ƙw/ƙy before ƙ+w, digraphs before singles).
 | Implosives | `ɓ → ɓ`, `ɗ → ɗ` |
 | Labialised / palatalised | `kw → kʷ`, `gw → ɡʷ`, `ky → c`, `gy → ɟ`, `fy → fʲ` |
 | Plain consonants | `b c→tʃ d f g h j→dʒ k l m n p r→ɾ s sh→ʃ t w y→j z` |
-| Glottal | `'y → ʔj`, `ƴ → ʔj` (Niger orthography, same phoneme), bare `' → ʔ` |
+| Glottal | `'y → ʔj`, `ƴ → ʔj` (Niger orthography, same phoneme), `' → ʔ` inside a word (*sa'a* → /saʔa/) |
 | Vowels | `a e i o u`, diphthongs `ai → ai̯`, `au → au̯` |
 | Punctuation | `. , ? ! : ;` pass through (prosodic cues for TTS) |
 
 **Normaliser:** five apostrophe variants (U+2019 U+02BC U+2018 `` ` `` ´ **and
 ASCII U+0027**) unify to U+02BC; glottalised `'y`/`'ƴ` protected *before*
 stripping; typographic quotes stripped; NBSP → space; ZWSP/ZWNJ removed.
+An apostrophe between two letters, at least one a vowel, is kept as the
+glottal stop; other apostrophes are treated as quotation marks and removed.
 Without the ASCII-apostrophe rule, `'Yan` silently becomes /jan/ — a phoneme
 destroyed invisibly.
 
@@ -105,7 +107,7 @@ tokens while protecting English proper nouns (*Okocha*, *Chelsea*,
 
 ## Validation
 
-- `test_hausa_g2p.py` — 35 checks (rule coverage, apostrophe variants,
+- `test_hausa_g2p.py` — 46 checks (rule coverage, apostrophe variants,
   glottal identity, punctuation pass-through, unknown logging)
 - `test_waxal_prep.py` — 18 checks (alias behaviour, blocklist, exclusion mode)
 - 30-sentence evaluation set with recordings: 29/30 fully mapped; the only

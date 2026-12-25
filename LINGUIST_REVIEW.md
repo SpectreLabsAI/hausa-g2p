@@ -83,3 +83,15 @@ sentence number, the word, what you hear vs what the IPA would produce.
 - [x] **Overall: APPROVED**
 
 Name: Abdulmalik Yusuf Shehu (@ysjnr), library author, Kano native speaker  Date: 31 Aug 2026
+
+---
+
+## Addendum: glottal stop inside a word (0.1.1)
+
+Version 0.1.0 deleted an apostrophe written inside a word, so *sa'a* came out
+as /saa/. The README already described it as /ʔ/.
+
+- [x] Apostrophe between two vowels (*sa'a*, *jama'a*) is a glottal stop: **' → ʔ**
+- [x] Apostrophe between a consonant and a vowel (*al'umma*) is a glottal stop: **' → ʔ**
+
+Name: Abdulmalik Yusuf (@ysjnr), library author, Kano native speaker  Date: 25 Dec 2026

@@ -3,6 +3,7 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hausa_g2p import normalise, g2p, RULES
 
+APOS = "\u2019\u02bc\u2018`\u00b4'"
 fails = []
 
 def check(name, got, want):
@@ -43,6 +44,17 @@ check("quotes strip", normalise("\u201ckai\u201d \u2018nagari\u2019"), "kai naga
 check("'y vs ƴ identity", g2p("\u02bcya\u02bcya"), g2p("ƴaƴa"))
 check("'y vs ƴ identity (2019)", g2p("\u2019ya\u2019ya"), g2p("ƴaƴa"))
 print("   pair IPA:", g2p("ƴaƴa"))
+
+# 4b. Glottal stop inside a word is phonemic and kept (dropped in 0.1.0)
+for a in APOS:
+    check(f"sa'a U+{ord(a):04X}", g2p(f"sa{a}a"), "saʔa")
+check("jama'a", g2p("jama'a"), "dʒamaʔa")
+check("a'a", g2p("A'a!"), "aʔa!")
+check("glottal blocks diphthong", g2p("sa'i"), "saʔi")
+check("al'umma", g2p("al'umma"), "alʔumma")
+check("normalise is idempotent", normalise(normalise("sa'a")), "sa\u02bca")
+check("quoted word unaffected", g2p("'sa'a'"), "saʔa")
+check("'y inside a word unchanged", g2p("'ya'ya"), "ʔjaʔja")
 
 # 5. Longest-match tokenisation
 check("ƙw before ƙ+w", g2p("ƙwai"), "kʷʼai̯")

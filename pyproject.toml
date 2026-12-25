@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hausa-g2p"
-version = "0.1.0"
+version = "0.1.1"
 description = "Rule-based Hausa Boko to segmental IPA. No ML, no dependencies."
 readme = "README.md"
 license = { text = "Apache-2.0" }
